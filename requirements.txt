@@ -1,0 +1,9 @@
+numpy
+opencv-python
+Pillow
+torch
+torchvision
+open_clip_torch
+sentence-transformers
+pydub
+mlx-vlm; sys_platform == "darwin" and platform_machine == "arm64"

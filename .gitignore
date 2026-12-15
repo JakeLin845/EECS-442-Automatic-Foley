@@ -1,0 +1,16 @@
+__pycache__/
+.pytest_cache/
+.DS_Store
+.venv/
+/data/cache/
+/data/models/
+/data/audio_library/fsd50k/wav/
+/data/audio_library/esc50/
+/data/audio_library/typing.mp3
+/data/audio_library/demo/mp3/
+/data/video_library/*
+!/data/video_library/ANNOTATION_SOURCES.md
+!/data/video_library/typing_no_sound.mp4
+/outputs/*
+!/outputs/examples/
+/foley-benchmark-media.zip

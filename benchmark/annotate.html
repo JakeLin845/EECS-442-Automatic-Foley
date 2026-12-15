@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foley event annotator</title>
+  <script src="annotate.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: #162423;
+      background: #edf1ee;
+      --paper: #fcfdfb;
+      --border: #cbd6cf;
+      --muted: #4e6259;
+      --accent: #176354;
+    }
+    * { box-sizing: border-box; }
+    body { max-width: 1250px; margin: auto; padding: 28px clamp(14px, 4vw, 48px) 40px; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); letter-spacing: -.045em; }
+    h2 { font-size: 1.1rem; letter-spacing: -.02em; }
+    header, .row, .actions, .event-row, .sound-row { display: flex; gap: 10px; align-items: center; }
+    header, .between, .event-row { justify-content: space-between; }
+    header, .actions, .wrap { flex-wrap: wrap; }
+    header { margin-bottom: 12px; }
+    main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; }
+    section { background: var(--paper); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .stack { display: grid; gap: 12px; align-content: start; }
+    #saved-panel { margin-top: 14px; }
+    video { display: block; width: 100%; height: clamp(210px, 33vw, 370px); background: #10201c; border-radius: 8px; }
+    button, input, select { font: inherit; color: inherit; }
+    button, .file-button, input:not([type="checkbox"]), select {
+      padding: 7px 9px; border: 1px solid #9eafa5; border-radius: 6px; background: #fff;
+    }
+    button, .file-button { cursor: pointer; white-space: nowrap; }
+    button:hover:not(:disabled), .file-button:hover { background: #eaf3ee; }
+    button:disabled { opacity: .55; cursor: default; }
+    button.primary { color: #fff; background: var(--accent); border-color: var(--accent); }
+    button.primary:hover:not(:disabled) { background: #104c40; }
+    button[aria-pressed="true"] { border-color: var(--accent); color: #124e43; background: #dff1e9; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    label.field { display: grid; gap: 5px; font-size: .9rem; min-width: 0; }
+    .field input, .field select { width: 100%; }
+    .fill { flex: 1; min-width: 0; }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .hint, #status, .sound-row small, .event-row small { color: var(--muted); font-size: .88rem; }
+    #status { min-height: 1.4em; margin-bottom: 9px; }
+    #status.error { color: #a22922; }
+    #clock { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #sounds { max-height: 400px; overflow: auto; }
+    #sounds, #selected-sounds, #saved-events { list-style: none; padding: 0; margin: 0; }
+    .sound-row, .event-row { padding: 8px 0; border-top: 1px solid var(--border); }
+    .sound-row .fill, .event-row .fill { overflow-wrap: anywhere; }
+    .sound-row small, .event-row small { display: block; margin-top: 3px; }
+    .sound-row button { padding: 5px 7px; }
+    #selected-sounds { display: flex; flex-wrap: wrap; gap: 5px; }
+    #selected-sounds button { background: #eaf3ee; font-size: .85rem; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .visually-hidden:focus + .file-button { outline: 2px solid var(--accent); }
+    @media (max-width: 760px) {
+      main { grid-template-columns: 1fr; }
+      .event-row { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Foley event annotator</h1>
+    <div class="actions">
+      <input class="visually-hidden" type="file" id="import" accept=".csv,text/csv">
+      <label class="file-button" for="import">Import CSV</label>
+      <button type="button" class="primary" id="export">Export CSV</button>
+    </div>
+  </header>
+  <p id="status" role="status"></p>
+  <main>
+    <section class="stack" aria-labelledby="video-heading">
+      <div class="row between wrap">
+        <h2 id="video-heading">Video and event</h2>
+        <input class="visually-hidden" id="video-file" type="file" accept="video/*,.mp4,.webm,.mov">
+        <label class="file-button" for="video-file">Open reference video</label>
+      </div>
+      <video id="video" controls preload="metadata" playsinline aria-label="Reference video"></video>
+      <p id="reference-name" class="hint">Open the original video to use its audio as a reference.</p>
+      <div class="row between wrap">
+        <output id="clock">0.000 s / —</output>
+        <div class="actions">
+          <button type="button" id="back">−0.1 s</button>
+          <button type="button" id="forward">+0.1 s</button>
+          <button type="button" id="play-event">Play interval</button>
+        </div>
+      </div>
+      <form class="stack" id="event-form">
+        <label class="field">Silent video filename
+          <input id="video-name" placeholder="typing_no_sound.mp4" required>
+        </label>
+        <div class="fields">
+          <label class="field">Start (s)
+            <input id="start" type="number" step="any" min="0" placeholder="0.000" required>
+          </label>
+          <label class="field">End (s)
+            <input id="end" type="number" step="any" min="0" placeholder="0.000" required>
+          </label>
+          <button type="button" id="mark-start" title="Shortcut: I">Mark start [I]</button>
+          <button type="button" id="mark-end" title="Shortcut: O">Mark end [O]</button>
+          <label class="field">Split
+            <select id="split"><option value="dev">Development</option><option value="test">Test</option></select>
+          </label>
+          <label class="field">Annotator
+            <input id="annotator" autocomplete="off">
+          </label>
+        </div>
+        <div class="row wrap">
+          <label><input id="action-dependent" type="checkbox"> Action-dependent</label>
+          <label><input id="negative" type="checkbox"> Silent interval</label>
+        </div>
+        <label class="field">Notes
+          <input id="notes" placeholder="e.g. hands tap keys in short bursts">
+        </label>
+        <div class="actions">
+          <button type="submit" class="primary" id="save">Save event</button>
+          <button type="button" id="clear">New event</button>
+        </div>
+      </form>
+    </section>
+    <section class="stack" aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading">Acceptable sound effects</h2>
+      <label class="field">Search the catalog
+        <input type="search" id="search" placeholder="e.g. keyboard typing" autocomplete="off">
+      </label>
+      <label class="field">Category
+        <select id="category"><option value="">All categories</option></select>
+      </label>
+      <p id="selected-count" class="hint">0 selected</p>
+      <ul id="selected-sounds" aria-label="Selected sound effects"></ul>
+      <p id="catalog-summary" class="hint">Loading catalog…</p>
+      <ul id="sounds" aria-label="Catalog results"></ul>
+    </section>
+  </main>
+  <section id="saved-panel" class="stack" aria-labelledby="saved-heading">
+    <div class="row between wrap">
+      <h2 id="saved-heading">Saved events</h2>
+      <label><input id="all-events" type="checkbox"> Show all videos</label>
+    </div>
+    <p id="event-summary" class="hint"></p>
+    <ul id="saved-events"></ul>
+  </section>
+</body>
+</html>

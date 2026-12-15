@@ -1,0 +1,16 @@
+catalog_clips,split,method,configuration,positive_events,top_1_hits,top_5_hits,top_10_hits,category_top_1_hits,category_top_5_hits,category_top_10_hits
+1004,dev,CLIP,RN50 mean pooling,19,3,4,7,,,
+1004,test,CLIP,RN50 mean pooling,19,8,11,14,,,
+1004,dev,Qwen3-VL,Original prompt + MiniLM,19,3,4,7,,,
+1004,dev,Qwen3-VL,Description + MiniLM,19,10,13,16,,,
+1004,test,Qwen3-VL,Description + MiniLM,19,6,10,12,,,
+1004,dev,Qwen3-VL,Description + BGE,19,12,14,17,,,
+1004,test,Qwen3-VL,Description + BGE,19,11,13,14,,,
+1004,dev,Qwen3-VL,Category picking + BGE,19,10,14,15,,,
+1004,test,Qwen3-VL,Category picking + BGE,19,12,13,17,,,
+1019,dev,CLIP,RN50 mean pooling,19,2,4,7,6,9,13
+1019,test,CLIP,RN50 mean pooling,19,8,11,14,10,12,14
+1019,dev,Qwen3-VL,Description + BGE,19,12,14,16,13,15,17
+1019,test,Qwen3-VL,Description + BGE,19,11,13,14,14,15,15
+1019,dev,Qwen3-VL,Category picking + BGE,19,10,13,15,13,14,15
+1019,test,Qwen3-VL,Category picking + BGE,19,12,13,17,16,16,17

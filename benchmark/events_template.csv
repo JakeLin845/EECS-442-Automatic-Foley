@@ -1,0 +1,4 @@
+video,event_id,start,end,acceptable_categories,action_dependent,is_negative,split,annotator,notes,acceptable_sfx_ids
+typing_no_sound.mp4,e2,0.50,10.65,keyboard_typing,1,0,test,jake,Continuous run of light computer-keyboard taps with short gaps between strikes. Bounds checked against the original audio.,fsd50k_144120|fsd50k_152586|fsd50k_186147|fsd50k_250390|fsd50k_329776
+door_closing_1_no_sound.mp4,e1,4.0,7.0,door_open_close|door_slam,1,0,test,ohm,Door swings shut and latches. Motion begins around 4.0 s and the main latch impact peaks around 6.6 s.,fsd50k_153111|fsd50k_153145|fsd50k_185751|fsd50k_32327|fsd50k_426734|fsd50k_160612
+door_closing_1_no_sound.mp4,n1,0.0,3.0,,1,1,test,ohm,"door visible and still, quiet",

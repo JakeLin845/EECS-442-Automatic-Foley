@@ -1,0 +1,339 @@
+{
+  "video": "typing_no_sound.mp4",
+  "duration": 10.72,
+  "fps": 2.0,
+  "method": "clip",
+  "clip_model": "RN50/openai",
+  "pool": "mean",
+  "score_mode": "prob",
+  "threshold": 0.5,
+  "smooth": 3,
+  "min_dur": 0.5,
+  "split_scenes": false,
+  "scene_cuts": [
+    0
+  ],
+  "run_at": "2026-12-14T19:19:35",
+  "events": [
+    {
+      "description": "someone typing on a computer keyboard",
+      "rank": 1,
+      "scene": 0,
+      "sfx_id": "fsd50k_144120",
+      "file": "wav/144120.wav",
+      "score": 0.3068,
+      "intervals": [
+        [
+          0.0,
+          10.72
+        ]
+      ],
+      "start": 0.0,
+      "end": 10.72,
+      "ranking": [
+        {
+          "sfx_id": "fsd50k_144120",
+          "description": "someone typing on a computer keyboard",
+          "score": 0.3068
+        },
+        {
+          "sfx_id": "fsd50k_152586",
+          "description": "typing on a computer keyboard",
+          "score": 0.302
+        },
+        {
+          "sfx_id": "fsd50k_333575",
+          "description": "clicking a computer mouse",
+          "score": 0.2658
+        },
+        {
+          "sfx_id": "fsd50k_117556",
+          "description": "a knob being turned or clicked",
+          "score": 0.26
+        },
+        {
+          "sfx_id": "fsd50k_184735",
+          "description": "a coin dropping on a surface",
+          "score": 0.2481
+        },
+        {
+          "sfx_id": "fsd50k_189579",
+          "description": "a physical button being pressed",
+          "score": 0.2458
+        },
+        {
+          "sfx_id": "fsd50k_277302",
+          "description": "a short run of repeated key strikes on a manual typewriter",
+          "score": 0.2418
+        },
+        {
+          "sfx_id": "fsd50k_75105",
+          "description": "typing on a 1912 mechanical typewriter",
+          "score": 0.2414
+        },
+        {
+          "sfx_id": "fsd50k_138049",
+          "description": "keys striking on a typewriter",
+          "score": 0.237
+        },
+        {
+          "sfx_id": "fsd50k_406241",
+          "description": "repeated keys clacking on an old-fashioned typewriter",
+          "score": 0.2363
+        }
+      ]
+    },
+    {
+      "description": "typing on a computer keyboard",
+      "rank": 2,
+      "scene": 0,
+      "sfx_id": "fsd50k_152586",
+      "file": "wav/152586.wav",
+      "score": 0.302,
+      "intervals": [],
+      "start": null,
+      "end": null,
+      "ranking": [
+        {
+          "sfx_id": "fsd50k_144120",
+          "description": "someone typing on a computer keyboard",
+          "score": 0.3068
+        },
+        {
+          "sfx_id": "fsd50k_152586",
+          "description": "typing on a computer keyboard",
+          "score": 0.302
+        },
+        {
+          "sfx_id": "fsd50k_333575",
+          "description": "clicking a computer mouse",
+          "score": 0.2658
+        },
+        {
+          "sfx_id": "fsd50k_117556",
+          "description": "a knob being turned or clicked",
+          "score": 0.26
+        },
+        {
+          "sfx_id": "fsd50k_184735",
+          "description": "a coin dropping on a surface",
+          "score": 0.2481
+        },
+        {
+          "sfx_id": "fsd50k_189579",
+          "description": "a physical button being pressed",
+          "score": 0.2458
+        },
+        {
+          "sfx_id": "fsd50k_277302",
+          "description": "a short run of repeated key strikes on a manual typewriter",
+          "score": 0.2418
+        },
+        {
+          "sfx_id": "fsd50k_75105",
+          "description": "typing on a 1912 mechanical typewriter",
+          "score": 0.2414
+        },
+        {
+          "sfx_id": "fsd50k_138049",
+          "description": "keys striking on a typewriter",
+          "score": 0.237
+        },
+        {
+          "sfx_id": "fsd50k_406241",
+          "description": "repeated keys clacking on an old-fashioned typewriter",
+          "score": 0.2363
+        }
+      ]
+    },
+    {
+      "description": "clicking a computer mouse",
+      "rank": 3,
+      "scene": 0,
+      "sfx_id": "fsd50k_333575",
+      "file": "wav/333575.wav",
+      "score": 0.2658,
+      "intervals": [],
+      "start": null,
+      "end": null,
+      "ranking": [
+        {
+          "sfx_id": "fsd50k_144120",
+          "description": "someone typing on a computer keyboard",
+          "score": 0.3068
+        },
+        {
+          "sfx_id": "fsd50k_152586",
+          "description": "typing on a computer keyboard",
+          "score": 0.302
+        },
+        {
+          "sfx_id": "fsd50k_333575",
+          "description": "clicking a computer mouse",
+          "score": 0.2658
+        },
+        {
+          "sfx_id": "fsd50k_117556",
+          "description": "a knob being turned or clicked",
+          "score": 0.26
+        },
+        {
+          "sfx_id": "fsd50k_184735",
+          "description": "a coin dropping on a surface",
+          "score": 0.2481
+        },
+        {
+          "sfx_id": "fsd50k_189579",
+          "description": "a physical button being pressed",
+          "score": 0.2458
+        },
+        {
+          "sfx_id": "fsd50k_277302",
+          "description": "a short run of repeated key strikes on a manual typewriter",
+          "score": 0.2418
+        },
+        {
+          "sfx_id": "fsd50k_75105",
+          "description": "typing on a 1912 mechanical typewriter",
+          "score": 0.2414
+        },
+        {
+          "sfx_id": "fsd50k_138049",
+          "description": "keys striking on a typewriter",
+          "score": 0.237
+        },
+        {
+          "sfx_id": "fsd50k_406241",
+          "description": "repeated keys clacking on an old-fashioned typewriter",
+          "score": 0.2363
+        }
+      ]
+    },
+    {
+      "description": "a knob being turned or clicked",
+      "rank": 4,
+      "scene": 0,
+      "sfx_id": "fsd50k_117556",
+      "file": "wav/117556.wav",
+      "score": 0.26,
+      "intervals": [],
+      "start": null,
+      "end": null,
+      "ranking": [
+        {
+          "sfx_id": "fsd50k_144120",
+          "description": "someone typing on a computer keyboard",
+          "score": 0.3068
+        },
+        {
+          "sfx_id": "fsd50k_152586",
+          "description": "typing on a computer keyboard",
+          "score": 0.302
+        },
+        {
+          "sfx_id": "fsd50k_333575",
+          "description": "clicking a computer mouse",
+          "score": 0.2658
+        },
+        {
+          "sfx_id": "fsd50k_117556",
+          "description": "a knob being turned or clicked",
+          "score": 0.26
+        },
+        {
+          "sfx_id": "fsd50k_184735",
+          "description": "a coin dropping on a surface",
+          "score": 0.2481
+        },
+        {
+          "sfx_id": "fsd50k_189579",
+          "description": "a physical button being pressed",
+          "score": 0.2458
+        },
+        {
+          "sfx_id": "fsd50k_277302",
+          "description": "a short run of repeated key strikes on a manual typewriter",
+          "score": 0.2418
+        },
+        {
+          "sfx_id": "fsd50k_75105",
+          "description": "typing on a 1912 mechanical typewriter",
+          "score": 0.2414
+        },
+        {
+          "sfx_id": "fsd50k_138049",
+          "description": "keys striking on a typewriter",
+          "score": 0.237
+        },
+        {
+          "sfx_id": "fsd50k_406241",
+          "description": "repeated keys clacking on an old-fashioned typewriter",
+          "score": 0.2363
+        }
+      ]
+    },
+    {
+      "description": "a coin dropping on a surface",
+      "rank": 5,
+      "scene": 0,
+      "sfx_id": "fsd50k_184735",
+      "file": "wav/184735.wav",
+      "score": 0.2481,
+      "intervals": [],
+      "start": null,
+      "end": null,
+      "ranking": [
+        {
+          "sfx_id": "fsd50k_144120",
+          "description": "someone typing on a computer keyboard",
+          "score": 0.3068
+        },
+        {
+          "sfx_id": "fsd50k_152586",
+          "description": "typing on a computer keyboard",
+          "score": 0.302
+        },
+        {
+          "sfx_id": "fsd50k_333575",
+          "description": "clicking a computer mouse",
+          "score": 0.2658
+        },
+        {
+          "sfx_id": "fsd50k_117556",
+          "description": "a knob being turned or clicked",
+          "score": 0.26
+        },
+        {
+          "sfx_id": "fsd50k_184735",
+          "description": "a coin dropping on a surface",
+          "score": 0.2481
+        },
+        {
+          "sfx_id": "fsd50k_189579",
+          "description": "a physical button being pressed",
+          "score": 0.2458
+        },
+        {
+          "sfx_id": "fsd50k_277302",
+          "description": "a short run of repeated key strikes on a manual typewriter",
+          "score": 0.2418
+        },
+        {
+          "sfx_id": "fsd50k_75105",
+          "description": "typing on a 1912 mechanical typewriter",
+          "score": 0.2414
+        },
+        {
+          "sfx_id": "fsd50k_138049",
+          "description": "keys striking on a typewriter",
+          "score": 0.237
+        },
+        {
+          "sfx_id": "fsd50k_406241",
+          "description": "repeated keys clacking on an old-fashioned typewriter",
+          "score": 0.2363
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# FSD50K Foley and outdoor subset
+
+The default benchmark and Foley catalog, `library.csv`, lists 1,019 effects across 188 categories. `library-1004.csv` preserves the catalog used for the original experiments. Read each CSV as UTF-8 and resolve each `file` relative to this directory. For FSD50K recordings and excerpts, the source ID and dataset split identify the archive member.
+
+The catalog also contains 15 clips from the ESC-50 prototype catalog whose categories appear in `benchmark/events.csv`: 14 trimmed ESC-50 clips from `../esc50/` (chirping birds, drinking, footsteps, keyboard typing, pouring water, rain, and train; IDs `esc50_*`) and the team-provided `../typing.mp3` (ID `user_typing`). FSD50K supplies 49 of the 50 ESC-50 categories; can opening uses two existing clips from `../esc50/`. The ESC-50 rows record the ESC-50 source filename and Freesound ID; uploader credits are listed in the ESC-50 repository. The original Freesound recordings are CC0, and the ESC-50 dataset is distributed under CC BY-NC 3.0. [ESC-50 license and clip credits](https://github.com/karolpiczak/ESC-50/blob/master/LICENSE)
+
+The subset represents all 9 FoleySet groups and includes a candidate for each of its 73 subcategories. The umbrella candidate records umbrella fabric flapping and provides partial coverage for opening or closing an umbrella. The window-cleaning candidate is a car-window recording. Categories include both direct FSD50K annotations and matches inferred from source metadata. Check `match_basis` to see the evidence for each assignment. [FoleySet taxonomy](https://arxiv.org/html/2606.25980v1#S8)
+
+Additional sounds include car and truck pass-bys, braking tires, bicycle bells, boat engines, rain on surfaces, waterfalls, owls, kitchen appliances, and typewriters. The `source`, `source_title`, `uploader`, and `license` columns provide clip-level attribution. FSD50K recordings retain their CC0 or CC BY licenses. [FSD50K release](https://zenodo.org/records/4060432)
+
+`pdsounds_166_microwave_hum` is a five-second excerpt of steady microwave operation from stephan's public-domain PDSounds recording. It uses 4.500–9.500 seconds of the source and short fades at both cut points. [Source and license](https://commons.wikimedia.org/wiki/File:Microwave_oven.ogg)
+
+The benchmark additions include microwave operating hum, typewriter keystrokes, margin bells and carriage returns, mugs set on a table, and footsteps on wood from FSD50K. Three sliding-window clips use excerpts of Freesound HQ previews. The `match_basis` column records the source times and edge fades for each edited clip. [FSD50K release](https://zenodo.org/records/4060432) · [RG Window](https://freesound.org/s/95841/) · [Double-hung window](https://freesound.org/s/811521/) · [Old sliding window](https://freesound.org/s/587051/)
+
+The test labels also use FSD50K recordings of rain on an umbrella, cup handling, and drawers closing. Two Freesound HQ previews provide a mug set-down and a pickup excerpt. [Mug set-down by squidge316](https://freesound.org/s/404922/) · [Mug pickup by toklant](https://freesound.org/s/478580/)
